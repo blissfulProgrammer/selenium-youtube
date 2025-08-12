@@ -10,15 +10,10 @@ import time
 
 def search_and_play_youtube_video():
     chrome_options = Options()
-    chrome_options.add_argument("--headless")
     chrome_options.add_argument("--no-sandbox")
     chrome_options.add_argument("--disable-dev-shm-usage")
-    chrome_options.add_argument("--disable-gpu")
-    chrome_options.add_argument("--disable-extensions")
-    chrome_options.add_argument("--disable-plugins")
     chrome_options.add_argument("--disable-web-security")
     chrome_options.add_argument("--disable-features=VizDisplayCompositor")
-    chrome_options.add_argument("--remote-debugging-port=9222")
     chrome_options.add_argument("--window-size=1920,1080")
     chrome_options.add_argument("--user-agent=Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36")
     
@@ -147,7 +142,7 @@ def search_and_play_youtube_video():
         if not video_found:
             print("Could not find a video from 'Kids Longhorn' channel in the search results.")
             print("Available channels in search results:")
-            for video in videos[:5]:  # Show first 5 results
+            for video in videos[:5]:
                 try:
                     channel_name = ""
                     xpath_selectors = [
@@ -203,10 +198,11 @@ def search_and_play_youtube_video():
         except:
             print("Play button not found - video might already be playing.")
         
-        time.sleep(3)
-        
         print("Script completed successfully!")
         print("Video from Kids Longhorn channel should now be playing.")
+        print("Browser will remain open. Press Ctrl+C to close.")
+        
+        input("Press Enter to close the browser...")
         
     except Exception as e:
         print(f"An error occurred: {e}")
